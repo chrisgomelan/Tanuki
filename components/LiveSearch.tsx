@@ -30,7 +30,6 @@ export default function LiveSearch({
   const cacheRef = useRef<Map<string, MovieBase[]>>(new Map());
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  // Close dropdown on outside click
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
@@ -41,7 +40,6 @@ export default function LiveSearch({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Debounced AJAX search effect
   useEffect(() => {
     const trimmed = query.trim();
 
@@ -53,7 +51,6 @@ export default function LiveSearch({
       return;
     }
 
-    // Check memory cache first
     const cached = cacheRef.current.get(trimmed.toLowerCase());
     if (cached) {
       setResults(cached);
@@ -151,30 +148,29 @@ export default function LiveSearch({
                 setIsOpen(false);
               }
             }}
-            placeholder="Search movie title, director…"
+            placeholder="Search film, director…"
             autoComplete="off"
-            className={`w-full rounded-xl bg-white/10 text-white placeholder-white/40 ring-1 ring-white/15 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden [&::-ms-clear]:hidden ${
+            className={`w-full rounded-md bg-[#0a0714] text-[#f2ede4] placeholder-white/40 ring-1 ring-white/15 focus:outline-none focus:ring-1 focus:ring-[#e99d25] transition-all [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden [&::-ms-clear]:hidden ${
               isMobile
                 ? "h-11 pl-3.5 pr-10 text-base"
                 : "h-9 pl-3.5 pr-8 text-xs focus:w-72 lg:focus:w-80"
             }`}
           />
 
-          {/* Right indicator: spinner or clear button */}
           <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
             {isLoading ? (
-              <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-amber-400 border-t-transparent" />
+              <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#e99d25] border-t-transparent" />
             ) : query.length > 0 ? (
               <button
                 type="button"
                 onClick={handleClear}
-                className="flex h-6 w-6 items-center justify-center rounded-full text-white/40 hover:text-white transition"
+                className="flex h-6 w-6 items-center justify-center rounded-full text-white/40 hover:text-[#e99d25] transition"
                 aria-label="Clear search input"
               >
                 <CloseIcon className="size-3.5" />
               </button>
             ) : (
-              <SearchIcon className="size-3.5 text-white/30 pointer-events-none" />
+              <SearchIcon className="size-3.5 text-white/40 pointer-events-none" />
             )}
           </div>
         </div>
@@ -184,46 +180,41 @@ export default function LiveSearch({
       {isOpen && query.trim().length >= 2 && (
         <div
           role="listbox"
-          className={`absolute left-0 right-0 z-50 mt-2 flex flex-col overflow-hidden rounded-2xl bg-[#141520]/95 backdrop-blur-xl ring-1 ring-white/15 shadow-2xl shadow-black/80 animate-in fade-in zoom-in-95 duration-150 ${
+          className={`absolute left-0 right-0 z-50 mt-2 flex flex-col overflow-hidden rounded-lg bg-[#0a0714] ring-1 ring-white/15 shadow-2xl shadow-black/90 animate-in fade-in zoom-in-95 duration-150 ${
             isMobile ? "w-full max-h-[55vh]" : "min-w-[320px] max-w-[380px] max-h-80"
           }`}
         >
           {isLoading && results.length === 0 ? (
             <div className="divide-y divide-white/5 py-1">
-              <div className="px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-400/60">
-                Searching...
+              <div className="px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#e99d25]/80">
+                Searching Archive...
               </div>
               {[1, 2, 3, 4].map((i) => (
                 <div
                   key={i}
                   className="flex items-center gap-3 px-3.5 py-2.5 sm:py-2 animate-pulse"
                 >
-                  {/* Poster skeleton */}
-                  <div className="h-12 w-9 flex-shrink-0 rounded-md bg-white/10 ring-1 ring-white/5" />
-
-                  {/* Title & metadata skeleton */}
+                  <div className="h-12 w-9 flex-shrink-0 rounded bg-white/10" />
                   <div className="flex-1 min-w-0 space-y-2">
                     <div className="h-3 w-3/4 rounded bg-white/10" />
                     <div className="h-2.5 w-1/2 rounded bg-white/5" />
                   </div>
-
-                  {/* Rating badge placeholder */}
-                  <div className="h-4 w-9 rounded-full bg-white/5 shrink-0" />
+                  <div className="h-4 w-9 rounded bg-white/5 shrink-0" />
                 </div>
               ))}
             </div>
           ) : results.length > 0 ? (
             <div
-              className={`min-h-0 flex-1 overflow-y-auto overscroll-y-contain divide-y divide-white/5 py-1 scrollbar-thin touch-scroll transition-opacity duration-150 ${
+              className={`min-h-0 flex-1 overflow-y-auto overscroll-y-contain divide-y divide-white/10 py-1 scrollbar-thin touch-scroll transition-opacity duration-150 ${
                 isLoading ? "opacity-60" : "opacity-100"
               }`}
             >
               <div className="flex items-center justify-between px-3.5 py-1.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400/80">
-                  Live Movie Matches
+                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#add794]">
+                  Archive Matches
                 </span>
                 {isLoading && (
-                  <span className="text-[10px] text-white/40 animate-pulse">Updating...</span>
+                  <span className="font-mono text-[10px] text-white/50 animate-pulse">Updating...</span>
                 )}
               </div>
               {results.map((movie) => {
@@ -233,9 +224,9 @@ export default function LiveSearch({
                     key={movie.id}
                     type="button"
                     onClick={() => handleSelectMovie(movie.id)}
-                    className="flex w-full items-center gap-3 px-3.5 py-2.5 sm:py-2 text-left transition hover:bg-white/10 active:bg-amber-500/20 cursor-pointer"
+                    className="flex w-full items-center gap-3 px-3.5 py-2.5 sm:py-2 text-left transition hover:bg-white/5 active:bg-[#ba0101]/25 cursor-pointer"
                   >
-                    <div className="relative h-12 w-9 flex-shrink-0 overflow-hidden rounded-md bg-white/5 ring-1 ring-white/10">
+                    <div className="relative h-12 w-9 flex-shrink-0 overflow-hidden rounded bg-[#040011] ring-1 ring-white/10">
                       {movie.poster_path ? (
                         <Image
                           src={movie.poster_path}
@@ -248,19 +239,19 @@ export default function LiveSearch({
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <h4 className="truncate text-xs font-semibold text-white">
+                      <h4 className="truncate font-serif text-sm font-semibold text-[#f2ede4]">
                         {movie.title}
                       </h4>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-white/50">
+                      <div className="mt-0.5 flex flex-wrap items-center gap-2 font-mono text-[10px] text-white/55">
                         {year && <span>{year}</span>}
-                        {movie.runtime && <span>• {movie.runtime} min</span>}
-                        {movie.genres?.[0] && <span>• {movie.genres[0]}</span>}
+                        {movie.runtime && <span>• {movie.runtime}m</span>}
+                        {movie.genres?.[0] && <span className="text-[#add794]/80">• {movie.genres[0]}</span>}
                       </div>
                     </div>
 
                     {movie.vote_average > 0 && (
-                      <div className="flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-300 ring-1 ring-amber-500/30 shrink-0">
-                        <StarIcon className="size-2.5 text-amber-400" />
+                      <div className="flex items-center gap-1 rounded bg-[#040011] px-2 py-0.5 font-mono text-[10px] font-bold text-[#e99d25] ring-1 ring-white/10 shrink-0">
+                        <StarIcon className="size-2.5 text-[#e99d25]" />
                         <span>{movie.vote_average.toFixed(1)}</span>
                       </div>
                     )}
@@ -274,7 +265,7 @@ export default function LiveSearch({
                   setIsOpen(false);
                   onSelect?.();
                 }}
-                className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold text-amber-400 hover:text-amber-300 hover:bg-amber-500/10 transition"
+                className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold text-[#e99d25] hover:bg-white/5 transition"
               >
                 <span>View all results for &quot;{query}&quot;</span>
                 <ChevronRightIcon className="size-3.5" />
@@ -283,12 +274,12 @@ export default function LiveSearch({
           ) : hasSearched && !isLoading ? (
             <div className="px-4 py-6 text-center">
               <p className="text-xs font-medium text-white/60">
-                No movies found for &quot;{query}&quot;
+                No films found for &quot;{query}&quot;
               </p>
               <button
                 type="button"
                 onClick={handleSubmit}
-                className="mt-2 text-xs font-semibold text-amber-400 hover:underline"
+                className="mt-2 font-mono text-xs font-semibold text-[#e99d25] hover:underline"
               >
                 Press Enter to search
               </button>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -12,19 +12,33 @@ const inter = Inter({
   display: "swap",
 });
 
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Tanuki — Free Movie Streaming & Tracking",
-  description: "Watch free movies with zero ads, multiple high-speed streaming servers, and instant timestamp savepoints. No account required.",
+  title: "Tanuki — Midnight Cinema & Archive",
+  description:
+    "Watch curated cinema with zero ads, multiple high-speed streaming reels, and instant timestamp savepoints. No account required.",
   icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: "/icon.svg",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0d14",
+  themeColor: "#040011",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -37,25 +51,39 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="flex min-h-screen flex-col bg-[#0c0d14] text-[#f5f5f7] antialiased selection:bg-amber-500/30 selection:text-amber-200">
+    <html
+      lang="en"
+      className={`${inter.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="relative flex min-h-screen flex-col bg-[#040011] text-[#f2ede4] antialiased selection:bg-[#ba0101] selection:text-[#f2ede4]">
+        {/* Subtle 35mm Film Grain */}
+        <div
+          aria-hidden="true"
+          className="wkw-film-grain pointer-events-none fixed inset-0 z-50"
+        />
+
         <Navbar />
-        <main className="flex-1 pb-16 sm:pb-0">{children}</main>
+        <main className="relative z-10 flex-1 pb-16 sm:pb-0">{children}</main>
         <MobileBottomNav />
         <ScrollToTop />
 
-        {/* Global Footer */}
-        <footer className="mt-12 sm:mt-16 border-t border-white/10 bg-[#090a0f] py-8 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-8 text-center sm:text-left text-xs text-white/50">
+        {/* Global Editorial Footer */}
+        <footer className="relative z-10 mt-12 sm:mt-16 border-t border-white/10 bg-[#040011] py-8 pb-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:pb-8 text-center sm:text-left text-xs text-white/50">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500 text-black shrink-0">
+            <div className="flex items-center gap-3">
+              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#ba0101] text-[#e99d25] shrink-0">
                 <TanukiLogo className="size-4" />
               </div>
-              <span className="font-bold text-white">Tanuki Movies</span>
-              <span className="text-white/30">•</span>
-              <span>100% Free Streaming</span>
+              <div className="flex items-baseline gap-2">
+                <span className="font-serif italic text-base font-bold text-[#f2ede4] tracking-wide">
+                  Tanuki
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#add794]/80">
+                  Midnight Cinema
+                </span>
+              </div>
             </div>
-            <p className="text-white/40 max-w-md text-center sm:text-right">
+            <p className="font-mono text-[11px] text-white/40 max-w-md text-center sm:text-right leading-relaxed">
               Tanuki does not host any media files on its servers. All content is provided by non-affiliated third parties.
             </p>
           </div>

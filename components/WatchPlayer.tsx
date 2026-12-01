@@ -20,7 +20,7 @@ const SERVERS = [
     id: "vidlink",
     name: "VidLink (HD Movie)",
     getUrl: (id: string | number, _imdb: string | null | undefined) =>
-      `https://vidlink.pro/movie/${id}?primaryColor=f59e0b&secondaryColor=d97706`,
+      `https://vidlink.pro/movie/${id}?primaryColor=e99d25&secondaryColor=ba0101`,
   },
   {
     id: "vidsrc-me",
@@ -127,56 +127,56 @@ export default function WatchPlayer({ movie }: WatchPlayerProps) {
   };
 
   return (
-    <div className="relative mt-8 space-y-4 rounded-2xl bg-white/[0.03] p-3.5 sm:space-y-5 sm:rounded-3xl sm:p-6 ring-1 ring-white/10 backdrop-blur-sm">
+    <div className="relative mt-8 space-y-4 rounded-xl bg-[#0a0714] p-3.5 sm:space-y-5 sm:p-6 ring-1 ring-white/10">
       {/* Toast notification */}
       {saveToast && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 sm:bottom-6 left-1/2 z-50 flex items-center gap-1.5 -translate-x-1/2 rounded-full bg-amber-500 px-5 py-2.5 text-xs font-bold text-black shadow-xl shadow-amber-950/80 ring-1 ring-white/30 backdrop-blur-md animate-in fade-in slide-in-from-bottom-2 duration-200"
+          className="fixed bottom-20 sm:bottom-6 left-1/2 z-50 flex items-center gap-1.5 -translate-x-1/2 rounded-md bg-[#ba0101] px-5 py-2.5 font-mono text-xs font-bold text-[#f2ede4] shadow-xl shadow-black/80 ring-1 ring-white/15 animate-in fade-in slide-in-from-bottom-2 duration-200"
         >
-          <CheckIcon className="size-4 shrink-0 text-black" />
+          <CheckIcon className="size-4 shrink-0 text-[#add794]" />
           <span>{saveToast}</span>
         </div>
       )}
 
       {/* Header Info */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-white/10 pb-3.5">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber-500" />
-            </span>
-            <h2 className="text-base sm:text-xl font-bold text-white">Watch Full Movie</h2>
-            <span className="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-amber-300 ring-1 ring-amber-500/30">
-              HD
+          <div className="flex items-center gap-2.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#ba0101]" />
+            <h2 className="font-serif text-lg sm:text-xl font-bold text-[#f2ede4]">
+              Now Screening
+            </h2>
+            <span className="rounded bg-[#ba0101] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#f2ede4]">
+              HD Reel
             </span>
           </div>
-          <p className="mt-1 text-xs text-white/50">
+          <p className="mt-1 text-xs text-white/55">
             {savedTime > 0 ? (
               <>
                 Saved resume point:{" "}
-                <span className="font-semibold text-amber-400">{formatTime(savedTime)}</span>
+                <span className="font-mono font-semibold text-[#e99d25]">
+                  {formatTime(savedTime)}
+                </span>
               </>
             ) : (
-              "Select from multiple high-availability free streaming servers"
+              "Select from multiple high-availability streaming projectors"
             )}
           </p>
         </div>
 
         {/* Server & Actions */}
         <div className="flex items-center gap-2">
-          {/* Server Select Dropdown */}
           <div className="relative flex-1 sm:flex-initial">
             <select
               value={server}
               onChange={(e) => setServer(e.target.value)}
               aria-label="Streaming Server"
-              className="h-11 sm:h-9 w-full rounded-xl bg-white/10 pl-3 pr-8 text-xs font-semibold text-white/90 ring-1 ring-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer appearance-none transition hover:bg-white/15"
+              className="h-11 sm:h-9 w-full rounded-md bg-[#040011] pl-3 pr-8 font-mono text-xs font-semibold text-[#f2ede4] ring-1 ring-white/15 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e99d25] cursor-pointer appearance-none transition hover:bg-[#120d20]"
             >
               {SERVERS.map((srv) => (
-                <option key={srv.id} value={srv.id} className="bg-zinc-900 text-white">
+                <option key={srv.id} value={srv.id} className="bg-[#0a0714] text-[#f2ede4]">
                   {srv.name}
                 </option>
               ))}
@@ -186,19 +186,17 @@ export default function WatchPlayer({ movie }: WatchPlayerProps) {
             </span>
           </div>
 
-          {/* New tab button */}
           <a
             href={playerUrl}
             target="_blank"
             rel="noopener noreferrer"
             title="Open in new window"
-            className="flex h-11 sm:h-9 items-center justify-center gap-1.5 rounded-xl bg-white/10 px-3 text-xs font-semibold text-white/80 transition hover:bg-white/20 active:scale-95 shrink-0"
+            className="flex h-11 sm:h-9 items-center justify-center gap-1.5 rounded-md bg-[#040011] px-3 text-xs font-semibold text-white/80 ring-1 ring-white/15 transition hover:bg-[#120d20] hover:text-[#e99d25] active:scale-95 shrink-0"
           >
             <ExternalLinkIcon className="size-3.5" />
             <span className="hidden xs:inline">New Tab</span>
           </a>
 
-          {/* Float Mini Player */}
           <button
             type="button"
             onClick={() => {
@@ -209,7 +207,7 @@ export default function WatchPlayer({ movie }: WatchPlayerProps) {
               );
             }}
             title="Pop out a floating mini-player"
-            className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-xl bg-amber-500/20 px-3 text-xs font-semibold text-amber-200 ring-1 ring-amber-500/40 transition hover:bg-amber-500 hover:text-black active:scale-95 shrink-0"
+            className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-md bg-[#ba0101] px-3 text-xs font-semibold text-[#f2ede4] transition hover:bg-[#9c0101] active:scale-95 shrink-0 cursor-pointer"
           >
             <MiniPlayerIcon className="size-3.5" />
             <span>Mini Player</span>
@@ -218,7 +216,7 @@ export default function WatchPlayer({ movie }: WatchPlayerProps) {
       </div>
 
       {/* Embedded Video Player */}
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black shadow-2xl ring-1 ring-white/10 sm:rounded-2xl">
+      <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-[#040011] ring-1 ring-white/10">
         <iframe
           key={`${activeServer.id}-${movie.id}`}
           src={playerUrl}
@@ -231,20 +229,22 @@ export default function WatchPlayer({ movie }: WatchPlayerProps) {
       </div>
 
       {/* Timestamp Bookmark & Resume Controller */}
-      <div className="rounded-xl bg-white/[0.04] p-3 sm:p-4 ring-1 ring-white/10">
+      <div className="rounded-lg bg-[#040011] p-3 sm:p-4 ring-1 ring-white/10">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <BookmarkIcon className="size-4 text-amber-400 shrink-0" />
+          <div className="flex items-center gap-2.5">
+            <BookmarkIcon className="size-4 text-[#e99d25] shrink-0" />
             <div>
-              <h4 className="text-xs font-bold text-white">Save Exact Playback Timestamp</h4>
-              <p className="text-[11px] text-white/50">
-                Paused the movie? Bookmark your minute and second to resume next time.
+              <h4 className="text-xs font-bold text-[#f2ede4]">
+                Save Exact Playback Timecode
+              </h4>
+              <p className="text-[11px] text-white/55">
+                Paused the film? Bookmark your minute and second to resume next screening.
               </p>
             </div>
           </div>
 
           <div className="flex items-center justify-between sm:justify-end gap-2">
-            <div className="flex items-center gap-1 bg-black/40 rounded-xl px-3 py-2 sm:px-2.5 sm:py-1.5 ring-1 ring-white/15">
+            <div className="flex items-center gap-1 bg-[#0a0714] rounded-md px-3 py-2 sm:px-2.5 sm:py-1.5 ring-1 ring-white/15">
               <input
                 type="text"
                 inputMode="numeric"
@@ -253,9 +253,9 @@ export default function WatchPlayer({ movie }: WatchPlayerProps) {
                 placeholder="MM"
                 value={minutesInput}
                 onChange={(e) => setMinutesInput(e.target.value.replace(/\D/g, ""))}
-                className="w-10 sm:w-12 bg-transparent text-center text-sm sm:text-xs font-bold text-white focus:outline-none placeholder-white/30"
+                className="w-10 sm:w-12 bg-transparent text-center font-mono text-sm sm:text-xs font-bold text-[#e99d25] focus:outline-none placeholder-white/30"
               />
-              <span className="text-xs text-white/40">:</span>
+              <span className="font-mono text-xs text-white/40">:</span>
               <input
                 type="text"
                 inputMode="numeric"
@@ -264,16 +264,16 @@ export default function WatchPlayer({ movie }: WatchPlayerProps) {
                 placeholder="SS"
                 value={secondsInput}
                 onChange={(e) => setSecondsInput(e.target.value.replace(/\D/g, ""))}
-                className="w-8 sm:w-10 bg-transparent text-center text-sm sm:text-xs font-bold text-white focus:outline-none placeholder-white/30"
+                className="w-8 sm:w-10 bg-transparent text-center font-mono text-sm sm:text-xs font-bold text-[#e99d25] focus:outline-none placeholder-white/30"
               />
             </div>
 
             <button
               type="button"
               onClick={handleSaveTimestamp}
-              className="flex min-h-[40px] sm:min-h-[36px] items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-black transition hover:bg-amber-400 active:scale-95 cursor-pointer"
+              className="flex min-h-[40px] sm:min-h-[36px] items-center gap-1.5 rounded-md bg-[#e99d25] px-4 py-2 text-xs font-bold text-[#040011] transition hover:bg-[#d88e1b] active:scale-95 cursor-pointer"
             >
-              <CheckIcon className="size-3.5 text-black" />
+              <CheckIcon className="size-3.5 text-[#040011]" />
               <span>Save</span>
             </button>
           </div>

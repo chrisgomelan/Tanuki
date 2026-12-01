@@ -19,30 +19,35 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
       <div>
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white/70 hover:bg-white/10 hover:text-white transition active:scale-95 ring-1 ring-white/10"
+          className="inline-flex items-center gap-1.5 rounded-md bg-[#0a0714] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white/75 hover:bg-white/10 hover:text-[#e99d25] transition active:scale-95 ring-1 ring-white/12"
         >
           <ChevronLeftIcon className="size-4" />
-          <span>Back to Home</span>
+          <span>Back to Archive</span>
         </Link>
       </div>
 
       {/* Header & Direct Search Bar */}
-      <div className="space-y-4">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400 ring-1 ring-amber-500/30 shrink-0">
+      <div className="space-y-4 border-b border-white/10 pb-5">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[#ba0101] text-[#e99d25] shrink-0">
             <SearchIcon className="size-4" />
           </div>
           <div>
-            <h1 className="text-xl sm:text-2xl font-black text-white">
-              {query ? `Search Results for "${query}"` : "Search Movies"}
+            <h1 className="font-serif text-xl sm:text-2xl font-bold text-[#f2ede4]">
+              {query ? (
+                <>
+                  Results for <span className="italic text-[#e99d25]">&ldquo;{query}&rdquo;</span>
+                </>
+              ) : (
+                "Search the Archive"
+              )}
             </h1>
-            <p className="text-xs text-white/50">
-              {results.length} {results.length === 1 ? "movie" : "movies"} found
+            <p className="font-mono text-[11px] text-[#add794]/85">
+              {results.length} {results.length === 1 ? "film" : "films"} found
             </p>
           </div>
         </div>
 
-        {/* Search Input on page for easy mobile access */}
         <div className="max-w-xl">
           <LiveSearch variant="mobile" autoFocus={!query} />
         </div>
@@ -50,18 +55,18 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
       {/* Results Grid */}
       {results.length === 0 ? (
-        <div className="rounded-2xl sm:rounded-3xl border border-dashed border-white/10 py-16 sm:py-20 text-center px-4">
-          <p className="text-sm font-semibold text-white/60">
+        <div className="rounded-xl border border-dashed border-white/15 bg-[#0a0714] py-16 sm:py-20 text-center px-4">
+          <p className="font-serif text-base font-semibold text-[#f2ede4]">
             {query
-              ? `No movies found matching "${query}".`
-              : "Type a title, actor, or genre above to discover movies."}
+              ? `No films found matching "${query}".`
+              : "Type a title, director, or genre above to discover films."}
           </p>
-          <p className="mt-1 text-xs text-white/40">
-            Instant search updates as you type with real-time suggestions.
+          <p className="mt-1 text-xs text-white/45">
+            Instant search updates as you type with real-time archive suggestions.
           </p>
           <Link
             href="/"
-            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-black transition hover:bg-amber-400 active:scale-95"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-[#e99d25] px-4 py-2.5 text-xs font-bold text-[#040011] transition hover:bg-[#d88e1b] active:scale-95"
           >
             <span>Back to Browse</span>
           </Link>

@@ -33,7 +33,7 @@ export default function ScrollToTop() {
       type="button"
       onClick={scrollToTop}
       aria-label="Scroll back to top"
-      className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-40 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl bg-amber-500 text-black shadow-xl shadow-amber-950/60 ring-1 ring-amber-300 transition-all hover:bg-amber-400 hover:scale-105 active:scale-95 backdrop-blur-md animate-in fade-in zoom-in-75 duration-200"
+      className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-40 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-lg bg-[#ba0101] text-[#f2ede4] shadow-lg shadow-black/60 ring-1 ring-white/15 transition-all hover:bg-[#9c0101] hover:scale-105 active:scale-95 animate-in fade-in zoom-in-75 duration-200 cursor-pointer"
     >
       <ArrowUpIcon className="size-4 sm:size-5" />
     </button>

@@ -85,14 +85,12 @@ export default function HomeGenreSection({
   initialTrending,
   initialTopRated,
 }: HomeGenreSectionProps) {
-  // Primary Filter State
   const [selectedGenre, setSelectedGenre] = useState<string>("All");
   const [selectedYear, setSelectedYear] = useState<string>("All");
   const [minRating, setMinRating] = useState<number>(0);
   const [selectedSort, setSelectedSort] = useState<string>("trending");
   const [searchFilter, setSearchFilter] = useState<string>("");
 
-  // Base raw movie pool for current [genre, year]
   const [rawMovies, setRawMovies] = useState<MovieBase[]>(() => {
     const seen = new Set<string>();
     const list: MovieBase[] = [];
@@ -114,12 +112,10 @@ export default function HomeGenreSection({
   const cacheRef = useRef<Map<string, MovieBase[]>>(new Map());
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  // Initialize cache with default All + All
   useEffect(() => {
     cacheRef.current.set("All___All", rawMovies);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Fetch movies when genre or year changes
   const fetchCategoryMovies = async (genre: string, year: string) => {
     const cacheKey = `${genre}___${year}`;
     setPage(1);
@@ -191,7 +187,6 @@ export default function HomeGenreSection({
     selectedSort !== "trending" ||
     searchFilter.trim() !== "";
 
-  // Load More Handler for current genre + year
   const handleLoadMore = async () => {
     if (isLoadingMore || !hasMore) return;
     const nextPage = page + 1;
@@ -228,21 +223,17 @@ export default function HomeGenreSection({
     }
   };
 
-  // Filter & Sort Pipeline
   const filteredMovies = useMemo(() => {
     let result = [...rawMovies];
 
-    // Filter by Year
     if (selectedYear !== "All") {
       result = result.filter((m) => matchesYearLocal(m.release_date, selectedYear));
     }
 
-    // Filter by Minimum Rating
     if (minRating > 0) {
       result = result.filter((m) => m.vote_average >= minRating);
     }
 
-    // Filter by Search Query
     const q = searchFilter.trim().toLowerCase();
     if (q) {
       result = result.filter(
@@ -253,7 +244,6 @@ export default function HomeGenreSection({
       );
     }
 
-    // Sort Pipeline
     if (selectedSort === "rating") {
       result.sort((a, b) => b.vote_average - a.vote_average);
     } else if (selectedSort === "newest") {
@@ -263,47 +253,45 @@ export default function HomeGenreSection({
     } else if (selectedSort === "title") {
       result.sort((a, b) => a.title.localeCompare(b.title));
     }
-    // "trending": preserve API default order
 
     return result;
   }, [rawMovies, selectedYear, minRating, searchFilter, selectedSort]);
 
   return (
     <div className="space-y-6 sm:space-y-8">
-      {/* Filter Hub Card */}
+      {/* Editorial Filter Hub Card */}
       <section
         aria-label="Movie Filters and Discovery"
-        className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-zinc-900/60 p-3.5 sm:p-6 ring-1 ring-white/10 backdrop-blur-xl shadow-2xl space-y-4"
+        className="relative overflow-hidden rounded-xl bg-[#0a0714] p-3.5 sm:p-6 ring-1 ring-white/10 space-y-4"
       >
-        {/* Header row with Title & Quick Reset */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400 ring-1 ring-amber-500/30">
+        {/* Header row */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-white/10">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#ba0101] text-[#e99d25]">
               <SlidersIcon className="size-4" />
             </div>
             <div>
-              <h2 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-                Discover & Filter Movies
-                <span className="flex h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#add794] block">
+                02 / Archive Index
+              </span>
+              <h2 className="font-serif text-base sm:text-lg font-bold text-[#f2ede4] tracking-tight">
+                Curate &amp; Filter Films
               </h2>
-              <p className="text-[11px] sm:text-xs text-white/50">
-                Filter by genre, release year, score, or sort by preference
-              </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] sm:text-xs font-semibold text-white/70 ring-1 ring-white/10">
-              {filteredMovies.length} {filteredMovies.length === 1 ? "movie" : "movies"}
+            <span className="rounded bg-[#040011] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#add794] ring-1 ring-white/10">
+              {filteredMovies.length} {filteredMovies.length === 1 ? "film" : "films"}
             </span>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="inline-flex items-center gap-1 rounded-lg bg-amber-500/20 px-2.5 py-1 text-[11px] sm:text-xs font-bold text-amber-300 ring-1 ring-amber-500/30 hover:bg-amber-500 hover:text-black transition active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded bg-[#ba0101] px-2.5 py-1 font-mono text-[11px] font-bold text-[#f2ede4] hover:bg-[#9c0101] transition active:scale-95 cursor-pointer"
               >
                 <CloseIcon className="size-3" />
-                <span>Reset All</span>
+                <span>Reset</span>
               </button>
             )}
           </div>
@@ -317,17 +305,17 @@ export default function HomeGenreSection({
               Filter by Genre
             </label>
             <div className="relative">
-              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-amber-400/80">
+              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#e99d25]/80">
                 <FilmIcon className="size-3.5" />
               </span>
               <select
                 id="filter-genre"
                 value={selectedGenre}
                 onChange={(e) => handleGenreChange(e.target.value)}
-                className="h-10 w-full appearance-none rounded-xl bg-white/5 pl-8 pr-8 text-xs font-bold text-white ring-1 ring-white/10 transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer"
+                className="h-10 w-full appearance-none rounded-md bg-[#040011] pl-8 pr-8 text-xs font-semibold text-[#f2ede4] ring-1 ring-white/12 transition hover:bg-[#120d20] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e99d25] cursor-pointer"
               >
                 {GENRES.map((g) => (
-                  <option key={g} value={g} className="bg-zinc-900 text-white">
+                  <option key={g} value={g} className="bg-[#0a0714] text-[#f2ede4]">
                     {g === "All" ? "All Genres" : g}
                   </option>
                 ))}
@@ -344,17 +332,17 @@ export default function HomeGenreSection({
               Filter by Year
             </label>
             <div className="relative">
-              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-amber-400/80">
+              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#add794]/80">
                 <CalendarIcon className="size-3.5" />
               </span>
               <select
                 id="filter-year"
                 value={selectedYear}
                 onChange={(e) => handleYearChange(e.target.value)}
-                className="h-10 w-full appearance-none rounded-xl bg-white/5 pl-8 pr-8 text-xs font-bold text-white ring-1 ring-white/10 transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer"
+                className="h-10 w-full appearance-none rounded-md bg-[#040011] pl-8 pr-8 text-xs font-semibold text-[#f2ede4] ring-1 ring-white/12 transition hover:bg-[#120d20] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e99d25] cursor-pointer"
               >
                 {YEARS.map((y) => (
-                  <option key={y.value} value={y.value} className="bg-zinc-900 text-white">
+                  <option key={y.value} value={y.value} className="bg-[#0a0714] text-[#f2ede4]">
                     {y.label}
                   </option>
                 ))}
@@ -371,17 +359,17 @@ export default function HomeGenreSection({
               Filter by Minimum Rating
             </label>
             <div className="relative">
-              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-amber-400">
+              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#e99d25]">
                 <StarIcon className="size-3.5" />
               </span>
               <select
                 id="filter-rating"
                 value={minRating}
                 onChange={(e) => setMinRating(Number(e.target.value))}
-                className="h-10 w-full appearance-none rounded-xl bg-white/5 pl-8 pr-8 text-xs font-bold text-white ring-1 ring-white/10 transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer"
+                className="h-10 w-full appearance-none rounded-md bg-[#040011] pl-8 pr-8 text-xs font-semibold text-[#f2ede4] ring-1 ring-white/12 transition hover:bg-[#120d20] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e99d25] cursor-pointer"
               >
                 {RATINGS.map((r) => (
-                  <option key={r.value} value={r.value} className="bg-zinc-900 text-white">
+                  <option key={r.value} value={r.value} className="bg-[#0a0714] text-[#f2ede4]">
                     {r.label}
                   </option>
                 ))}
@@ -398,17 +386,17 @@ export default function HomeGenreSection({
               Sort Movies
             </label>
             <div className="relative">
-              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-amber-400/80">
+              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#ba0101]">
                 <FlameIcon className="size-3.5" />
               </span>
               <select
                 id="filter-sort"
                 value={selectedSort}
                 onChange={(e) => setSelectedSort(e.target.value)}
-                className="h-10 w-full appearance-none rounded-xl bg-white/5 pl-8 pr-8 text-xs font-bold text-white ring-1 ring-white/10 transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer"
+                className="h-10 w-full appearance-none rounded-md bg-[#040011] pl-8 pr-8 text-xs font-semibold text-[#f2ede4] ring-1 ring-white/12 transition hover:bg-[#120d20] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e99d25] cursor-pointer"
               >
                 {SORTS.map((s) => (
-                  <option key={s.value} value={s.value} className="bg-zinc-900 text-white">
+                  <option key={s.value} value={s.value} className="bg-[#0a0714] text-[#f2ede4]">
                     {s.label}
                   </option>
                 ))}
@@ -419,7 +407,7 @@ export default function HomeGenreSection({
             </div>
           </div>
 
-          {/* Search Filter Input (Full width on mobile, 5th col on desktop) */}
+          {/* Search Filter Input */}
           <div className="col-span-2 sm:col-span-4 lg:col-span-1 relative">
             <div className="relative">
               <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/40">
@@ -430,13 +418,13 @@ export default function HomeGenreSection({
                 placeholder="Filter titles..."
                 value={searchFilter}
                 onChange={(e) => setSearchFilter(e.target.value)}
-                className="h-10 w-full rounded-xl bg-white/5 pl-8 pr-8 text-xs font-semibold text-white placeholder-white/35 ring-1 ring-white/10 transition hover:bg-white/10 focus:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="h-10 w-full rounded-md bg-[#040011] pl-8 pr-8 text-xs font-medium text-[#f2ede4] placeholder-white/35 ring-1 ring-white/12 transition hover:bg-[#120d20] focus:bg-[#120d20] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e99d25]"
               />
               {searchFilter && (
                 <button
                   type="button"
                   onClick={() => setSearchFilter("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/40 hover:text-[#e99d25] transition"
                   title="Clear filter text"
                 >
                   <CloseIcon className="size-3" />
@@ -446,7 +434,7 @@ export default function HomeGenreSection({
           </div>
         </div>
 
-        {/* Quick Genre Pills (Instant 1-tap switching) */}
+        {/* Quick Genre Pills */}
         <div className="pt-1">
           <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 flex gap-1.5 overflow-x-auto pb-1 no-scrollbar touch-scroll">
             {GENRES.map((g) => {
@@ -457,10 +445,10 @@ export default function HomeGenreSection({
                   type="button"
                   onClick={() => handleGenreChange(g)}
                   aria-pressed={isActive}
-                  className={`h-8 px-3.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all active:scale-95 cursor-pointer shrink-0 ${
+                  className={`h-8 px-3.5 rounded font-mono text-[11px] font-semibold tracking-wide whitespace-nowrap transition-colors active:scale-95 cursor-pointer shrink-0 ${
                     isActive
-                      ? "bg-amber-500 text-black shadow-md shadow-amber-950/60 ring-1 ring-amber-300"
-                      : "bg-white/5 text-white/70 hover:bg-white/10 hover:text-white ring-1 ring-white/10"
+                      ? "bg-[#ba0101] text-[#f2ede4]"
+                      : "bg-[#040011] text-white/65 hover:bg-[#120d20] hover:text-[#e99d25] ring-1 ring-white/10"
                   }`}
                 >
                   {g === "All" ? "All Genres" : g}
@@ -472,16 +460,16 @@ export default function HomeGenreSection({
 
         {/* Active Filter Chips Row */}
         {hasActiveFilters && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px] border-t border-white/5">
-            <span className="font-semibold text-white/40 mr-1">Active Filters:</span>
+          <div className="flex flex-wrap items-center gap-1.5 pt-2 font-mono text-[10px] border-t border-white/10">
+            <span className="uppercase tracking-wider text-white/45 mr-1">Active:</span>
 
             {selectedGenre !== "All" && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/15 px-2 py-0.5 font-bold text-amber-300 ring-1 ring-amber-500/30">
+              <span className="inline-flex items-center gap-1 rounded bg-[#ba0101] px-2 py-0.5 font-bold text-[#f2ede4]">
                 Genre: {selectedGenre}
                 <button
                   type="button"
                   onClick={() => handleGenreChange("All")}
-                  className="hover:text-white ml-0.5 cursor-pointer"
+                  className="hover:text-[#e99d25] ml-0.5 cursor-pointer"
                   title="Remove genre filter"
                 >
                   <CloseIcon className="size-2.5" />
@@ -490,12 +478,12 @@ export default function HomeGenreSection({
             )}
 
             {selectedYear !== "All" && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/15 px-2 py-0.5 font-bold text-amber-300 ring-1 ring-amber-500/30">
+              <span className="inline-flex items-center gap-1 rounded bg-[#add794] px-2 py-0.5 font-bold text-[#040011]">
                 Year: {YEARS.find((y) => y.value === selectedYear)?.label || selectedYear}
                 <button
                   type="button"
                   onClick={() => handleYearChange("All")}
-                  className="hover:text-white ml-0.5 cursor-pointer"
+                  className="hover:opacity-70 ml-0.5 cursor-pointer"
                   title="Remove year filter"
                 >
                   <CloseIcon className="size-2.5" />
@@ -504,12 +492,12 @@ export default function HomeGenreSection({
             )}
 
             {minRating > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/15 px-2 py-0.5 font-bold text-amber-300 ring-1 ring-amber-500/30">
+              <span className="inline-flex items-center gap-1 rounded bg-[#e99d25] px-2 py-0.5 font-bold text-[#040011]">
                 Rating: {minRating}.0+
                 <button
                   type="button"
                   onClick={() => setMinRating(0)}
-                  className="hover:text-white ml-0.5 cursor-pointer"
+                  className="hover:opacity-70 ml-0.5 cursor-pointer"
                   title="Remove rating filter"
                 >
                   <CloseIcon className="size-2.5" />
@@ -518,12 +506,12 @@ export default function HomeGenreSection({
             )}
 
             {selectedSort !== "trending" && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-white/10 px-2 py-0.5 font-semibold text-white/80 ring-1 ring-white/15">
+              <span className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-0.5 font-semibold text-white/85 ring-1 ring-white/15">
                 Sort: {SORTS.find((s) => s.value === selectedSort)?.label}
                 <button
                   type="button"
                   onClick={() => setSelectedSort("trending")}
-                  className="hover:text-white ml-0.5 cursor-pointer"
+                  className="hover:text-[#e99d25] ml-0.5 cursor-pointer"
                   title="Reset sort"
                 >
                   <CloseIcon className="size-2.5" />
@@ -532,12 +520,12 @@ export default function HomeGenreSection({
             )}
 
             {searchFilter.trim() && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-white/10 px-2 py-0.5 font-semibold text-white/80 ring-1 ring-white/15">
+              <span className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-0.5 font-semibold text-white/85 ring-1 ring-white/15">
                 Keyword: &ldquo;{searchFilter}&rdquo;
                 <button
                   type="button"
                   onClick={() => setSearchFilter("")}
-                  className="hover:text-white ml-0.5 cursor-pointer"
+                  className="hover:text-[#e99d25] ml-0.5 cursor-pointer"
                   title="Clear keyword"
                 >
                   <CloseIcon className="size-2.5" />
@@ -554,21 +542,23 @@ export default function HomeGenreSection({
           {Array.from({ length: 12 }).map((_, idx) => (
             <div
               key={idx}
-              className="aspect-[2/3] w-full animate-pulse rounded-2xl bg-white/5 ring-1 ring-white/10"
+              className="aspect-[2/3] w-full animate-pulse rounded-lg bg-[#0a0714] ring-1 ring-white/10"
             />
           ))}
         </div>
       ) : filteredMovies.length === 0 ? (
-        <div className="rounded-2xl sm:rounded-3xl border border-dashed border-white/10 py-16 text-center px-4 space-y-3">
-          <p className="text-base font-bold text-white">No movies match your current criteria</p>
-          <p className="text-xs text-white/50 max-w-md mx-auto">
+        <div className="rounded-xl border border-dashed border-white/15 bg-[#0a0714] py-16 text-center px-4 space-y-3">
+          <p className="font-serif text-lg font-bold text-[#f2ede4]">
+            No films match your current reel selection
+          </p>
+          <p className="text-xs text-white/55 max-w-md mx-auto">
             Try adjusting your genre, year, minimum score, or clear the search query to see more
             titles.
           </p>
           <button
             type="button"
             onClick={handleResetFilters}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-5 py-2.5 text-xs font-bold text-black transition hover:bg-amber-400 active:scale-95 cursor-pointer shadow-lg shadow-amber-950/50"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#e99d25] px-5 py-2.5 text-xs font-bold text-[#040011] transition hover:bg-[#d88e1b] active:scale-95 cursor-pointer"
           >
             <span>Reset All Filters</span>
           </button>
@@ -588,17 +578,17 @@ export default function HomeGenreSection({
                 type="button"
                 onClick={handleLoadMore}
                 disabled={isLoadingMore}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-xl bg-amber-500/20 px-8 py-3.5 text-xs font-bold text-amber-300 ring-1 ring-amber-500/40 transition hover:bg-amber-500 hover:text-black active:scale-95 disabled:opacity-50 cursor-pointer shadow-lg shadow-amber-950/30"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-md bg-[#0a0714] px-8 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-[#e99d25] ring-1 ring-white/15 transition hover:bg-[#ba0101] hover:text-[#f2ede4] hover:ring-[#ba0101] active:scale-95 disabled:opacity-50 cursor-pointer"
               >
                 {isLoadingMore ? (
-                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-amber-400 border-t-transparent" />
+                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#e99d25] border-t-transparent" />
                 ) : (
                   <ChevronDownIcon className="size-4" />
                 )}
                 <span>
                   {isLoadingMore
-                    ? "Loading more movies…"
-                    : `Load More ${selectedGenre !== "All" ? selectedGenre : ""} Movies`}
+                    ? "Loading next reel…"
+                    : `Load More ${selectedGenre !== "All" ? selectedGenre : ""} Films`}
                 </span>
               </button>
             </div>

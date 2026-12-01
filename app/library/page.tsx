@@ -8,7 +8,7 @@ import { useMovieSavepoints } from "@/lib/savepoints";
 import type { WatchStatus } from "@/types/movie";
 
 const TABS: { key: "all" | WatchStatus; label: string }[] = [
-  { key: "all", label: "All Movies" },
+  { key: "all", label: "All Films" },
   { key: "watching", label: "Watching" },
   { key: "plan_to_watch", label: "Plan to Watch" },
   { key: "completed", label: "Completed" },
@@ -30,19 +30,24 @@ export default function LibraryPage() {
   return (
     <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-white/10 pb-5">
         <div>
-          <div className="flex items-center gap-2">
-            <BookmarkIcon className="size-5 text-amber-400" />
-            <h1 className="text-xl sm:text-2xl font-black text-white">My Library</h1>
+          <div className="flex items-center gap-2 mb-1">
+            <BookmarkIcon className="size-4 text-[#e99d25]" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#add794]">
+              Personal Reel Archive
+            </span>
           </div>
-          <p className="mt-1 text-xs text-white/50">
-            Track movies, saved timestamps, and your custom watchlist. Saved locally in your browser.
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#f2ede4]">
+            My <span className="italic text-[#e99d25]">Library</span>
+          </h1>
+          <p className="mt-1 text-xs text-white/55">
+            Track films, saved timecodes, and your curated watchlist. Stored locally in your browser.
           </p>
         </div>
 
         {/* Tab Filter Pills */}
-        <div className="-mx-3 px-3 sm:mx-0 sm:px-0 flex gap-1.5 overflow-x-auto pb-1.5 no-scrollbar touch-scroll">
+        <div className="-mx-3 px-3 sm:mx-0 sm:px-0 flex gap-1.5 overflow-x-auto pb-1.5 sm:pb-0 no-scrollbar touch-scroll">
           {TABS.map(({ key, label }) => {
             const isActive = activeTab === key;
             const count = key === "all" ? movies.length : movies.filter((m) => m.status === key).length;
@@ -51,14 +56,14 @@ export default function LibraryPage() {
                 key={key}
                 type="button"
                 onClick={() => setActiveTab(key)}
-                className={`flex min-h-[38px] items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold whitespace-nowrap transition active:scale-95 shrink-0 cursor-pointer ${
+                className={`flex min-h-[38px] items-center gap-1.5 rounded-md px-3.5 py-1.5 font-mono text-[11px] font-bold whitespace-nowrap transition active:scale-95 shrink-0 cursor-pointer ${
                   isActive
-                    ? "bg-amber-500 text-black shadow-md shadow-amber-950/40 ring-1 ring-amber-300"
-                    : "bg-white/5 text-white/70 hover:bg-white/10 hover:text-white ring-1 ring-white/10"
+                    ? "bg-[#ba0101] text-[#f2ede4]"
+                    : "bg-[#0a0714] text-white/70 hover:bg-[#120d20] hover:text-[#e99d25] ring-1 ring-white/10"
                 }`}
               >
                 <span>{label}</span>
-                <span className="rounded-full bg-black/20 px-1.5 py-0.2 text-[10px]">
+                <span className="rounded bg-[#040011]/50 px-1.5 py-0.2 text-[10px] text-[#e99d25]">
                   {count}
                 </span>
               </button>
@@ -71,22 +76,27 @@ export default function LibraryPage() {
       {!ready ? (
         <div className="grid grid-cols-2 gap-2.5 sm:gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="aspect-[2/3] w-full animate-pulse rounded-xl sm:rounded-2xl bg-white/5 ring-1 ring-white/10" />
+            <div
+              key={i}
+              className="aspect-[2/3] w-full animate-pulse rounded-lg bg-[#0a0714] ring-1 ring-white/10"
+            />
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-2xl sm:rounded-3xl border border-dashed border-white/10 py-16 sm:py-20 text-center px-4">
-          <FilmIcon className="mx-auto size-10 text-white/20" />
-          <h3 className="mt-3 text-sm font-bold text-white">No movies saved in this section</h3>
-          <p className="mt-1 text-xs text-white/40 max-w-sm mx-auto">
-            Browse trending and top-rated movies to add titles to your watchlist.
+        <div className="rounded-xl border border-dashed border-white/15 bg-[#0a0714] py-16 sm:py-20 text-center px-4">
+          <FilmIcon className="mx-auto size-10 text-white/25" />
+          <h3 className="mt-3 font-serif text-base font-bold text-[#f2ede4]">
+            No films archived in this reel
+          </h3>
+          <p className="mt-1 text-xs text-white/45 max-w-sm mx-auto">
+            Browse tonight&apos;s screenings and top-rated cinema to add titles to your watchlist.
           </p>
           <Link
             href="/"
-            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-black transition hover:bg-amber-400 active:scale-95"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-[#e99d25] px-4 py-2.5 text-xs font-bold text-[#040011] transition hover:bg-[#d88e1b] active:scale-95"
           >
             <PlayIcon className="size-3.5" />
-            <span>Discover Movies</span>
+            <span>Discover Films</span>
           </Link>
         </div>
       ) : (
@@ -94,11 +104,13 @@ export default function LibraryPage() {
           {filtered.map((item) => (
             <div
               key={item.id}
-              className="group relative flex flex-col overflow-hidden rounded-xl sm:rounded-2xl bg-white/[0.04] p-1.5 sm:p-2 ring-1 ring-white/10 transition hover:bg-white/[0.08]"
+              className="group relative flex flex-col overflow-hidden rounded-lg bg-[#0a0714] p-1.5 sm:p-2 ring-1 ring-white/10 transition hover:bg-[#120d20] hover:ring-[#e99d25]/45"
             >
-              <div className="relative aspect-[2/3] w-full overflow-hidden rounded-lg sm:rounded-xl bg-zinc-900">
+              <div className="relative aspect-[2/3] w-full overflow-hidden rounded-md bg-[#040011]">
                 {item.poster_path ? (
-                  <Image unoptimized src={item.poster_path}
+                  <Image
+                    unoptimized
+                    src={item.poster_path}
                     alt={item.title}
                     fill
                     sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw"
@@ -108,8 +120,8 @@ export default function LibraryPage() {
 
                 {/* Score badge */}
                 {item.vote_average > 0 && (
-                  <div className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 flex items-center gap-1 rounded-full bg-black/75 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-amber-300 backdrop-blur-md ring-1 ring-amber-500/40">
-                    <StarIcon className="size-2.5 text-amber-400" />
+                  <div className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 flex items-center gap-1 rounded bg-[#040011]/90 px-1.5 sm:px-2 py-0.5 font-mono text-[10px] font-bold text-[#e99d25] ring-1 ring-white/10">
+                    <StarIcon className="size-2.5 text-[#e99d25]" />
                     <span>{item.vote_average.toFixed(1)}</span>
                   </div>
                 )}
@@ -119,7 +131,7 @@ export default function LibraryPage() {
                   type="button"
                   onClick={() => remove(item.id)}
                   title="Remove from library"
-                  className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/80 text-white/80 hover:bg-red-600 hover:text-white transition backdrop-blur-md ring-1 ring-white/20 active:scale-90"
+                  className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#040011]/90 text-white/80 hover:bg-[#ba0101] hover:text-[#f2ede4] transition ring-1 ring-white/15 active:scale-90 cursor-pointer"
                 >
                   <CloseIcon className="size-3.5" />
                 </button>
@@ -127,9 +139,9 @@ export default function LibraryPage() {
                 {/* Resume Play Overlay */}
                 <Link
                   href={`/movie/${item.id}`}
-                  className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition duration-200"
+                  className="absolute inset-0 flex items-center justify-center bg-[#040011]/65 opacity-0 group-hover:opacity-100 transition duration-200"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-amber-500 text-black shadow-lg">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e99d25] text-[#040011] shadow-md">
                     <PlayIcon className="size-5 ml-0.5" />
                   </div>
                 </Link>
@@ -137,13 +149,15 @@ export default function LibraryPage() {
 
               <div className="mt-2 px-0.5 sm:px-1 flex flex-col justify-between flex-1">
                 <div>
-                  <h3 className="line-clamp-1 text-xs sm:text-sm font-bold text-white leading-snug">
+                  <h3 className="line-clamp-1 font-serif text-xs sm:text-sm font-semibold text-[#f2ede4] leading-snug">
                     {item.title}
                   </h3>
-                  <div className="mt-0.5 sm:mt-1 flex items-center justify-between text-[10px] sm:text-[11px] text-white/50">
-                    <span className="capitalize">{item.status.replace(/_/g, " ")}</span>
+                  <div className="mt-0.5 sm:mt-1 flex items-center justify-between font-mono text-[10px] text-white/55">
+                    <span className="capitalize text-[#add794]/85">
+                      {item.status.replace(/_/g, " ")}
+                    </span>
                     {item.timestamp > 0 && (
-                      <span className="font-semibold text-amber-400">
+                      <span className="font-semibold text-[#e99d25]">
                         {formatTime(item.timestamp)}
                       </span>
                     )}
@@ -152,9 +166,9 @@ export default function LibraryPage() {
 
                 <Link
                   href={`/movie/${item.id}`}
-                  className="mt-2 flex w-full items-center justify-center gap-1 rounded-lg bg-amber-500/20 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500 hover:text-black transition active:scale-95"
+                  className="mt-2 flex w-full items-center justify-center gap-1 rounded bg-[#ba0101] py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#f2ede4] hover:bg-[#9c0101] transition active:scale-95"
                 >
-                  <span>Watch</span>
+                  <span>Screen Film</span>
                 </Link>
               </div>
             </div>
